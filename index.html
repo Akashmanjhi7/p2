@@ -62,17 +62,6 @@
             background: #f43f5e;
         }
 
-        .polaroid {
-            background: white;
-            padding: 10px 10px 25px 10px;
-            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
-            transition: transform 0.3s ease;
-        }
-        .polaroid:hover {
-            transform: scale(1.05) rotate(-2deg);
-            z-index: 10;
-        }
-
         #no-btn {
             position: absolute;
             transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
@@ -81,7 +70,7 @@
         .loader-wrapper {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: #fff1f2; /* Keeps loader simple before transition */
+            background: #fff1f2; 
             display: flex;
             justify-content: center;
             align-items: center;
@@ -117,37 +106,33 @@
         </div>
     </section>
 
-    <!-- Poetry Section (Translated Lyrics) -->
+    <!-- Poetry Section -->
     <section class="min-h-screen flex flex-col justify-center items-center py-20 px-4 space-y-32">
-        
         <div class="story-text text-center max-w-2xl px-6">
             <h2 class="text-3xl md:text-5xl font-cursive text-brand-500 leading-relaxed drop-shadow-md">
                 "Do you really exist, or are you a fairy? <br> You look even more beautiful than one."
             </h2>
         </div>
-
         <div class="story-text text-center max-w-2xl px-6">
             <h2 class="text-3xl md:text-5xl font-cursive text-brand-500 leading-relaxed drop-shadow-md">
                 "Tell me, why are you so incredibly gorgeous? <br> Anyone who looks at you is simply mesmerized."
             </h2>
         </div>
-
         <div class="story-text text-center max-w-2xl px-6">
             <h2 class="text-3xl md:text-5xl font-cursive text-brand-500 leading-relaxed drop-shadow-md">
                 "Look at me, I'm lost and intoxicated too. <br> Your magic has completely taken over me."
             </h2>
         </div>
-
     </section>
 
-    <!-- Floating Flowers Section (Replaced Collage) -->
+    <!-- Floating Flowers Section -->
     <section class="min-h-screen flex flex-col justify-center items-center relative py-20 px-4 overflow-hidden" id="flower-section">
         <h3 class="text-4xl md:text-5xl font-cursive text-center text-brand-600 mb-8 z-10 drop-shadow-sm flower-title opacity-0">Every time I think of you... 🌸</h3>
         <!-- Container for JS injected SVG flowers -->
         <div id="svg-flowers-container" class="absolute inset-0 pointer-events-none"></div>
     </section>
 
-    <!-- The Proposal Section (Now with Glassmorphism) -->
+    <!-- The Proposal Section -->
     <section class="min-h-screen flex flex-col justify-center items-center relative px-4 bg-white/30 backdrop-blur-lg border-t border-white/60 mt-20 rounded-t-[3rem] shadow-[0_-10px_40px_rgba(244,63,94,0.1)]">
         
         <div class="text-center z-10" id="question-container">
@@ -164,16 +149,12 @@
             </div>
         </div>
 
-        <!-- Success Message (Now with Glassmorphism) -->
+        <!-- Success Message -->
         <div id="success-message" class="hidden text-center flex-col items-center justify-center absolute inset-0 z-50 bg-white/50 backdrop-blur-xl rounded-t-[3rem]">
-            <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Happy Cute Animation" class="rounded-2xl shadow-xl mb-8 w-64 h-64 object-cover">
-            <h1 class="text-5xl md:text-7xl font-cursive text-brand-600 mb-4">I KNEW IT! 🎉</h1>
-            <p class="text-xl md:text-2xl text-gray-700 mb-8 max-w-md px-4">Screenshot this as proof, or just drop me a text to decide the place! 🍕☕</p>
+            <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Happy Cute Animation" class="rounded-2xl shadow-xl mb-8 w-64 h-64 object-cover z-20">
+            <h1 class="text-5xl md:text-7xl font-cursive text-brand-600 mb-4 z-20">I KNEW IT! 🎉</h1>
+            <p class="text-xl md:text-2xl text-gray-700 mb-8 max-w-md px-4 z-20">Get ready for the best date ever! You just made my day. 💖</p>
             
-            <a id="whatsapp-link" href="#" target="_blank" class="bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform hover:scale-105 text-lg z-20 flex items-center gap-2">
-                <i class="fa-brands fa-whatsapp text-xl"></i> Claim Your Date
-            </a>
-
             <!-- Falling hearts container -->
             <div id="confetti-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
         </div>
@@ -185,10 +166,8 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     
     <script>
-        // Register ScrollTrigger
         gsap.registerPlugin(ScrollTrigger);
 
-        // --- Loader Logic ---
         window.addEventListener('load', () => {
             setTimeout(() => {
                 const loader = document.getElementById('loader');
@@ -200,10 +179,9 @@
                         startHeroAnimation();
                     }
                 });
-            }, 1500); // Wait 1.5s for suspense
+            }, 1500);
         });
 
-        // --- Animations ---
         function startHeroAnimation() {
             const tl = gsap.timeline();
             tl.to("#hero-title", { opacity: 1, y: 0, duration: 1, ease: "power3.out" })
@@ -211,7 +189,6 @@
               .to("#scroll-indicator", { opacity: 1, duration: 1 }, "-=0.2");
         }
 
-        // Poetry Scroll Animations
         gsap.utils.toArray('.story-text').forEach(text => {
             gsap.fromTo(text, 
                 { opacity: 0, y: 50, scale: 0.9 },
@@ -223,127 +200,89 @@
                         scrub: 1,
                         toggleActions: "play none none reverse"
                     },
-                    opacity: 1,
-                    y: 0,
-                    scale: 1,
-                    duration: 1.5,
-                    ease: "power2.out"
+                    opacity: 1, y: 0, scale: 1, duration: 1.5, ease: "power2.out"
                 }
             );
         });
 
-        // Flower Title Animation
         gsap.to('.flower-title', {
-            scrollTrigger: {
-                trigger: '.flower-title',
-                start: "top 85%",
-            },
-            opacity: 1,
-            duration: 1,
-            ease: "power2.out"
+            scrollTrigger: { trigger: '.flower-title', start: "top 85%" },
+            opacity: 1, duration: 1, ease: "power2.out"
         });
 
-        // Generate and Animate Floating SVG Flowers
         function createFloatingFlowers() {
             const container = document.getElementById('svg-flowers-container');
             if (!container) return;
             
             const colors = ['text-brand-200', 'text-brand-500', 'text-rose-400', 'text-pink-300', 'text-white'];
-            // Beautiful aesthetic 4-petal flower SVG
             const flowerSVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-md"><path d="M50 50 C 20 20, 0 50, 50 50 C 20 80, 50 100, 50 50 C 80 80, 100 50, 50 50 C 80 20, 50 0, 50 50" fill="currentColor" opacity="0.8"/><circle cx="50" cy="50" r="12" fill="#fef08a" opacity="0.9"/></svg>`;
 
-            // Create 35 floating flowers
             for(let i=0; i<35; i++) {
                 const flower = document.createElement('div');
                 flower.innerHTML = flowerSVG;
                 const colorClass = colors[Math.floor(Math.random() * colors.length)];
-                
-                // Random size between 20px and 60px
                 const size = Math.random() * 40 + 20; 
                 
                 flower.className = `absolute ${colorClass}`;
                 flower.style.width = `${size}px`;
                 flower.style.height = `${size}px`;
-                
-                // Random starting position at the bottom
                 flower.style.left = `${Math.random() * 100}%`;
                 flower.style.top = `${100 + Math.random() * 20}%`; 
 
                 container.appendChild(flower);
 
-                // Animate floating upwards with a sway
                 gsap.to(flower, {
-                    y: - (window.innerHeight * 1.5), // Float all the way up
-                    x: `+=${Math.random() * 300 - 150}`, // Sway left and right
-                    rotation: Math.random() * 360, // Spin slowly
-                    duration: Math.random() * 12 + 8, // Random speed
-                    ease: "none",
-                    repeat: -1,
-                    delay: Math.random() * 5 // Random start times
+                    y: - (window.innerHeight * 1.5), 
+                    x: `+=${Math.random() * 300 - 150}`, 
+                    rotation: Math.random() * 360, 
+                    duration: Math.random() * 12 + 8, 
+                    ease: "none", repeat: -1, delay: Math.random() * 5 
                 });
             }
         }
         createFloatingFlowers();
 
-        // --- The "Catch Me" No Button Logic ---
         const noBtn = document.getElementById('no-btn');
         const yesBtn = document.getElementById('yes-btn');
         const container = document.getElementById('buttons-container');
-        
-        let noBtnSize = 1;
         let yesBtnSize = 1;
 
-        // Ensure button absolute positioning starts correctly relative to its container
         noBtn.style.position = 'absolute';
-        noBtn.style.left = '60%'; // initial position rough estimate
+        noBtn.style.left = '60%'; 
 
-        // Touch and Mouseover events for avoiding cursor
         const moveButton = () => {
-            // Get boundaries
-            const containerRect = container.getBoundingClientRect();
             const btnRect = noBtn.getBoundingClientRect();
-            
-            // Calculate random positions within the container or slightly outside
-            // Using viewport bounds to let it fly around the screen section
             const padding = 20;
             const maxX = window.innerWidth - btnRect.width - padding;
             const maxY = window.innerHeight - btnRect.height - padding;
 
-            // Random coordinates relative to the viewport
             const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
-            // Keep it in the bottom section roughly
             const randomY = Math.max(window.innerHeight / 2, Math.floor(Math.random() * maxY));
 
-            // Set to fixed so it can escape the flex container constraints
             noBtn.style.position = 'fixed';
             noBtn.style.left = randomX + 'px';
             noBtn.style.top = randomY + 'px';
 
-            // Make YES button slightly bigger every time they try to click NO
             yesBtnSize += 0.1;
             yesBtn.style.transform = `scale(${yesBtnSize})`;
         };
 
         noBtn.addEventListener('mouseover', moveButton);
         noBtn.addEventListener('touchstart', (e) => {
-            e.preventDefault(); // prevent actual touch click
+            e.preventDefault(); 
             moveButton();
         });
 
 
-        // --- Success Flow ---
+        // --- Success Flow (SILENT NOTIFICATION MAGIC) ---
         yesBtn.addEventListener('click', () => {
             const questionContainer = document.getElementById('question-container');
             const successMessage = document.getElementById('success-message');
             
-            // Fade out question
             gsap.to(questionContainer, {
-                opacity: 0,
-                y: -50,
-                duration: 0.5,
+                opacity: 0, y: -50, duration: 0.5,
                 onComplete: () => {
                     questionContainer.style.display = 'none';
-                    // Show success
                     successMessage.classList.remove('hidden');
                     successMessage.classList.add('flex');
                     
@@ -354,20 +293,20 @@
 
                     createConfetti();
 
-                    // CASUAL APPROACH: No auto-redirect. Just setting up the button link.
-                    const myWhatsAppNumber = "918700574739"; 
+                    // === SECRET HACKER NOTIFICATION LOGIC ===
+                    // Is topic ka naam apne hisaab se kuch unique rakh le, aur apne phone me Ntfy app me subscribe kar le.
+                    const secretTopic = "my_secret_crush_date_870057"; 
                     
-                    // Sassy and less desperate message 
-                    // (🙄 = \uD83D\uDE44, 💖 = \uD83D\uDC96)
-                    const whatsappMessage = "Okay fine, you win! \uD83D\uDE44\uD83D\uDC96 Let's plan the date.";
-                    
-                    const waLink = document.getElementById('whatsapp-link');
-                    waLink.href = `https://api.whatsapp.com/send?phone=${myWhatsAppNumber}&text=${encodeURIComponent(whatsappMessage)}`;
+                    fetch(`https://ntfy.sh/${secretTopic}`, {
+                        method: 'POST',
+                        body: 'Bhai Party Shuru! 🎉 She just said YES on the website! 💖'
+                    }).then(() => console.log("Signal sent!"))
+                      .catch((err) => console.log("Failed but who cares, she said yes!"));
+                    // =========================================
                 }
             });
         });
 
-        // Simple Heart Confetti Generator
         function createConfetti() {
             const colors = ['#f43f5e', '#fecdd3', '#e11d48', '#ffffff'];
             const container = document.getElementById('confetti-container');
@@ -376,7 +315,6 @@
                 const heart = document.createElement('i');
                 heart.className = 'fa-solid fa-heart absolute';
                 
-                // Randomize
                 const color = colors[Math.floor(Math.random() * colors.length)];
                 const left = Math.random() * 100;
                 const size = Math.random() * (30 - 10) + 10;
@@ -390,13 +328,9 @@
                 container.appendChild(heart);
                 
                 gsap.to(heart, {
-                    y: window.innerHeight + 100,
-                    x: `+=${Math.random() * 100 - 50}`,
-                    rotation: Math.random() * 360,
-                    duration: duration,
-                    ease: "none",
-                    repeat: -1,
-                    delay: Math.random() * 2
+                    y: window.innerHeight + 100, x: `+=${Math.random() * 100 - 50}`,
+                    rotation: Math.random() * 360, duration: duration,
+                    ease: "none", repeat: -1, delay: Math.random() * 2
                 });
             }
         }
