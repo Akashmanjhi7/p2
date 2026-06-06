@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💖</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cursive': ['"Dancing Script"', 'cursive'],
+                        'sans': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            /* Animated Soft Gradient Background */
+            background: linear-gradient(-45deg, #fff1f2, #ffe4e6, #fecdd3, #ffeded);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fff1f2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fecdd3;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f43f5e;
+        }
+
+        .polaroid {
+            background: white;
+            padding: 10px 10px 25px 10px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.05) rotate(-2deg);
+            z-index: 10;
+        }
+
+        #no-btn {
+            position: absolute;
+            transition: all 0.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .loader-wrapper {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #fff1f2; /* Keeps loader simple before transition */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .heart-beat {
+            font-size: 4rem;
+            color: #f43f5e;
+            animation: beat 1s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.3); }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 antialiased selection:bg-brand-200 selection:text-brand-600">
+
+    <!-- Loading Screen -->
+    <div class="loader-wrapper" id="loader">
+        <i class="fa-solid fa-heart heart-beat"></i>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex flex-col justify-center items-center relative px-4" id="hero">
+        <h1 class="text-5xl md:text-7xl font-cursive text-brand-600 mb-4 opacity-0 transform translate-y-10" id="hero-title">Hey, Beautiful...</h1>
+        <p class="text-lg md:text-xl text-gray-600 text-center max-w-lg opacity-0" id="hero-subtitle">I made something special just for you. Take a deep breath and keep scrolling.</p>
+        
+        <div class="absolute bottom-10 animate-bounce opacity-0" id="scroll-indicator">
+            <p class="text-sm text-brand-500 mb-2">Scroll Down</p>
+            <i class="fa-solid fa-chevron-down text-brand-500 text-xl"></i>
+        </div>
+    </section>
+
+    <!-- Poetry Section (Translated Lyrics) -->
+    <section class="min-h-screen flex flex-col justify-center items-center py-20 px-4 space-y-32">
+        
+        <div class="story-text text-center max-w-2xl px-6">
+            <h2 class="text-3xl md:text-5xl font-cursive text-brand-500 leading-relaxed drop-shadow-md">
+                "Do you really exist, or are you a fairy? <br> You look even more beautiful than one."
+            </h2>
+        </div>
+
+        <div class="story-text text-center max-w-2xl px-6">
+            <h2 class="text-3xl md:text-5xl font-cursive text-brand-500 leading-relaxed drop-shadow-md">
+                "Tell me, why are you so incredibly gorgeous? <br> Anyone who looks at you is simply mesmerized."
+            </h2>
+        </div>
+
+        <div class="story-text text-center max-w-2xl px-6">
+            <h2 class="text-3xl md:text-5xl font-cursive text-brand-500 leading-relaxed drop-shadow-md">
+                "Look at me, I'm lost and intoxicated too. <br> Your magic has completely taken over me."
+            </h2>
+        </div>
+
+    </section>
+
+    <!-- Floating Flowers Section (Replaced Collage) -->
+    <section class="min-h-screen flex flex-col justify-center items-center relative py-20 px-4 overflow-hidden" id="flower-section">
+        <h3 class="text-4xl md:text-5xl font-cursive text-center text-brand-600 mb-8 z-10 drop-shadow-sm flower-title opacity-0">Every time I think of you... 🌸</h3>
+        <!-- Container for JS injected SVG flowers -->
+        <div id="svg-flowers-container" class="absolute inset-0 pointer-events-none"></div>
+    </section>
+
+    <!-- The Proposal Section (Now with Glassmorphism) -->
+    <section class="min-h-screen flex flex-col justify-center items-center relative px-4 bg-white/30 backdrop-blur-lg border-t border-white/60 mt-20 rounded-t-[3rem] shadow-[0_-10px_40px_rgba(244,63,94,0.1)]">
+        
+        <div class="text-center z-10" id="question-container">
+            <h1 class="text-5xl md:text-7xl font-cursive text-brand-600 mb-8">So... I have a question.</h1>
+            <p class="text-2xl font-semibold text-gray-700 mb-12">Will you be mine? 🥺</p>
+            
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6 relative h-40 w-full max-w-md mx-auto" id="buttons-container">
+                <button id="yes-btn" class="bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 px-10 rounded-full shadow-lg transition-transform hover:scale-110 text-xl z-20">
+                    YES! ❤️
+                </button>
+                <button id="no-btn" class="bg-white text-brand-600 font-bold py-3 px-10 rounded-full shadow-md border-2 border-brand-200 text-xl z-20">
+                    No 😢
+                </button>
+            </div>
+        </div>
+
+        <!-- Success Message (Now with Glassmorphism) -->
+        <div id="success-message" class="hidden text-center flex-col items-center justify-center absolute inset-0 z-50 bg-white/50 backdrop-blur-xl rounded-t-[3rem]">
+            <img src="https://media.giphy.com/media/26BRv0ThflsHCqDrG/giphy.gif" alt="Happy Cute Animation" class="rounded-2xl shadow-xl mb-8 w-64 h-64 object-cover">
+            <h1 class="text-5xl md:text-7xl font-cursive text-brand-600 mb-4">I KNEW IT! 🎉</h1>
+            <p class="text-xl md:text-2xl text-gray-700 mb-8 max-w-md px-4">Screenshot this as proof, or just drop me a text to decide the place! 🍕☕</p>
+            
+            <a id="whatsapp-link" href="#" target="_blank" class="bg-[#25D366] hover:bg-[#1ebd5a] text-white font-bold py-3 px-8 rounded-full shadow-lg transition-transform hover:scale-105 text-lg z-20 flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-xl"></i> Claim Your Date
+            </a>
+
+            <!-- Falling hearts container -->
+            <div id="confetti-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+        </div>
+
+    </section>
+
+    <!-- Scripts: GSAP & Logic -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <script>
+        // Register ScrollTrigger
+        gsap.registerPlugin(ScrollTrigger);
+
+        // --- Loader Logic ---
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                gsap.to(loader, {
+                    opacity: 0,
+                    duration: 1,
+                    onComplete: () => {
+                        loader.style.display = 'none';
+                        startHeroAnimation();
+                    }
+                });
+            }, 1500); // Wait 1.5s for suspense
+        });
+
+        // --- Animations ---
+        function startHeroAnimation() {
+            const tl = gsap.timeline();
+            tl.to("#hero-title", { opacity: 1, y: 0, duration: 1, ease: "power3.out" })
+              .to("#hero-subtitle", { opacity: 1, duration: 1 }, "-=0.5")
+              .to("#scroll-indicator", { opacity: 1, duration: 1 }, "-=0.2");
+        }
+
+        // Poetry Scroll Animations
+        gsap.utils.toArray('.story-text').forEach(text => {
+            gsap.fromTo(text, 
+                { opacity: 0, y: 50, scale: 0.9 },
+                {
+                    scrollTrigger: {
+                        trigger: text,
+                        start: "top 80%",
+                        end: "top 40%",
+                        scrub: 1,
+                        toggleActions: "play none none reverse"
+                    },
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    duration: 1.5,
+                    ease: "power2.out"
+                }
+            );
+        });
+
+        // Flower Title Animation
+        gsap.to('.flower-title', {
+            scrollTrigger: {
+                trigger: '.flower-title',
+                start: "top 85%",
+            },
+            opacity: 1,
+            duration: 1,
+            ease: "power2.out"
+        });
+
+        // Generate and Animate Floating SVG Flowers
+        function createFloatingFlowers() {
+            const container = document.getElementById('svg-flowers-container');
+            if (!container) return;
+            
+            const colors = ['text-brand-200', 'text-brand-500', 'text-rose-400', 'text-pink-300', 'text-white'];
+            // Beautiful aesthetic 4-petal flower SVG
+            const flowerSVG = `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-md"><path d="M50 50 C 20 20, 0 50, 50 50 C 20 80, 50 100, 50 50 C 80 80, 100 50, 50 50 C 80 20, 50 0, 50 50" fill="currentColor" opacity="0.8"/><circle cx="50" cy="50" r="12" fill="#fef08a" opacity="0.9"/></svg>`;
+
+            // Create 35 floating flowers
+            for(let i=0; i<35; i++) {
+                const flower = document.createElement('div');
+                flower.innerHTML = flowerSVG;
+                const colorClass = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Random size between 20px and 60px
+                const size = Math.random() * 40 + 20; 
+                
+                flower.className = `absolute ${colorClass}`;
+                flower.style.width = `${size}px`;
+                flower.style.height = `${size}px`;
+                
+                // Random starting position at the bottom
+                flower.style.left = `${Math.random() * 100}%`;
+                flower.style.top = `${100 + Math.random() * 20}%`; 
+
+                container.appendChild(flower);
+
+                // Animate floating upwards with a sway
+                gsap.to(flower, {
+                    y: - (window.innerHeight * 1.5), // Float all the way up
+                    x: `+=${Math.random() * 300 - 150}`, // Sway left and right
+                    rotation: Math.random() * 360, // Spin slowly
+                    duration: Math.random() * 12 + 8, // Random speed
+                    ease: "none",
+                    repeat: -1,
+                    delay: Math.random() * 5 // Random start times
+                });
+            }
+        }
+        createFloatingFlowers();
+
+        // --- The "Catch Me" No Button Logic ---
+        const noBtn = document.getElementById('no-btn');
+        const yesBtn = document.getElementById('yes-btn');
+        const container = document.getElementById('buttons-container');
+        
+        let noBtnSize = 1;
+        let yesBtnSize = 1;
+
+        // Ensure button absolute positioning starts correctly relative to its container
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = '60%'; // initial position rough estimate
+
+        // Touch and Mouseover events for avoiding cursor
+        const moveButton = () => {
+            // Get boundaries
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+            
+            // Calculate random positions within the container or slightly outside
+            // Using viewport bounds to let it fly around the screen section
+            const padding = 20;
+            const maxX = window.innerWidth - btnRect.width - padding;
+            const maxY = window.innerHeight - btnRect.height - padding;
+
+            // Random coordinates relative to the viewport
+            const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+            // Keep it in the bottom section roughly
+            const randomY = Math.max(window.innerHeight / 2, Math.floor(Math.random() * maxY));
+
+            // Set to fixed so it can escape the flex container constraints
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            // Make YES button slightly bigger every time they try to click NO
+            yesBtnSize += 0.1;
+            yesBtn.style.transform = `scale(${yesBtnSize})`;
+        };
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // prevent actual touch click
+            moveButton();
+        });
+
+
+        // --- Success Flow ---
+        yesBtn.addEventListener('click', () => {
+            const questionContainer = document.getElementById('question-container');
+            const successMessage = document.getElementById('success-message');
+            
+            // Fade out question
+            gsap.to(questionContainer, {
+                opacity: 0,
+                y: -50,
+                duration: 0.5,
+                onComplete: () => {
+                    questionContainer.style.display = 'none';
+                    // Show success
+                    successMessage.classList.remove('hidden');
+                    successMessage.classList.add('flex');
+                    
+                    gsap.fromTo(successMessage, 
+                        { opacity: 0, scale: 0.8 }, 
+                        { opacity: 1, scale: 1, duration: 0.8, ease: "back.out(1.5)" }
+                    );
+
+                    createConfetti();
+
+                    // CASUAL APPROACH: No auto-redirect. Just setting up the button link.
+                    const myWhatsAppNumber = "918700574739"; 
+                    
+                    // Sassy and less desperate message 
+                    // (🙄 = \uD83D\uDE44, 💖 = \uD83D\uDC96)
+                    const whatsappMessage = "Okay fine, you win! \uD83D\uDE44\uD83D\uDC96 Let's plan the date.";
+                    
+                    const waLink = document.getElementById('whatsapp-link');
+                    waLink.href = `https://api.whatsapp.com/send?phone=${myWhatsAppNumber}&text=${encodeURIComponent(whatsappMessage)}`;
+                }
+            });
+        });
+
+        // Simple Heart Confetti Generator
+        function createConfetti() {
+            const colors = ['#f43f5e', '#fecdd3', '#e11d48', '#ffffff'];
+            const container = document.getElementById('confetti-container');
+            
+            for(let i=0; i<50; i++) {
+                const heart = document.createElement('i');
+                heart.className = 'fa-solid fa-heart absolute';
+                
+                // Randomize
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const left = Math.random() * 100;
+                const size = Math.random() * (30 - 10) + 10;
+                const duration = Math.random() * (4 - 2) + 2;
+                
+                heart.style.color = color;
+                heart.style.left = `${left}%`;
+                heart.style.top = `-50px`;
+                heart.style.fontSize = `${size}px`;
+                
+                container.appendChild(heart);
+                
+                gsap.to(heart, {
+                    y: window.innerHeight + 100,
+                    x: `+=${Math.random() * 100 - 50}`,
+                    rotation: Math.random() * 360,
+                    duration: duration,
+                    ease: "none",
+                    repeat: -1,
+                    delay: Math.random() * 2
+                });
+            }
+        }
+    </script>
+</body>
+</html>
